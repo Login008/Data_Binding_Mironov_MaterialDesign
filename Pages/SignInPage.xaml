@@ -1,0 +1,91 @@
+﻿<Page x:Class="Data_Binding_Mironov_Copy.Pages.SignInPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:Data_Binding_Mironov_Copy.Pages"
+      xmlns:validators="clr-namespace:Data_Binding_Mironov_Copy.ValidationRules"
+      mc:Ignorable="d" 
+      d:DesignHeight="220" 
+      d:DesignWidth="500"
+      Title="SignInPage"
+      Style="{StaticResource StandardPage}">
+
+    <StackPanel Style="{StaticResource MainStackPanel}">
+
+        <Label Style="{StaticResource HeaderLabel}" 
+               Content="Вход пользователя"/>
+
+        <Grid Style="{StaticResource StandardGrid}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+
+            <Grid.RowDefinitions>
+                <RowDefinition/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+
+            <Label Grid.Row="0" 
+                   Grid.Column="0" 
+                   Content="Ваш Id: "/>
+            
+            <Label Grid.Row="1" 
+                   Grid.Column="0" 
+                   Content="Ваш пароль: "/>
+
+            <StackPanel Grid.Row="0" 
+                        Grid.Column="1">
+                <TextBox x:Name="idLoginTextBox">
+                    <TextBox.Text>
+                        <Binding Path="Id">
+                            <Binding.ValidationRules>
+                                <validators:MainValidation/>
+                            </Binding.ValidationRules>
+                        </Binding>
+                    </TextBox.Text>
+                </TextBox>
+                
+                <ItemsControl ItemsSource="{Binding ElementName=idLoginTextBox, Path=(Validation.Errors)}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Style="{StaticResource HorizontalTextBlock}"
+                                       Text="{Binding ErrorContent}" />
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+
+            <StackPanel Grid.Row="1" 
+                        Grid.Column="1">
+                <TextBox x:Name="passwordLoginTextBox">
+                    <TextBox.Text>
+                        <Binding Path="Password">
+                            <Binding.ValidationRules>
+                                <validators:MainValidation/>
+                            </Binding.ValidationRules>
+                        </Binding>
+                    </TextBox.Text>
+                </TextBox>
+                
+                <ItemsControl ItemsSource="{Binding ElementName=passwordLoginTextBox, Path=(Validation.Errors)}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Style="{StaticResource HorizontalTextBlock}"
+                                       Text="{Binding ErrorContent}"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </Grid>
+
+        <Button Click="SignIn" 
+                Style="{StaticResource StandardButton}" 
+                Content="Войти"/>
+        
+        <Button Click="Register" 
+                Style="{StaticResource StandardButton}" 
+                Content="Регистрация"/>
+    </StackPanel>
+</Page>

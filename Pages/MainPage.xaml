@@ -1,0 +1,131 @@
+﻿<Page x:Class="Data_Binding_Mironov_Copy.Pages.MainPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:Data_Binding_Mironov_Copy.Pages"
+      xmlns:converters="clr-namespace:Data_Binding_Mironov_Copy.Converters"
+      xmlns:validators="clr-namespace:Data_Binding_Mironov_Copy.ValidationRules"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" 
+      d:DesignWidth="500"
+      Title="MainPage"
+      Style="{StaticResource StandardPage}">
+
+    <Page.Resources>
+        <converters:NumberConverter x:Key="numberConverter"/>
+    </Page.Resources>
+
+    <StackPanel Style="{StaticResource TopStackPanel}"
+                Grid.Row="2" 
+                Grid.Column="0">
+
+        <Label Style="{StaticResource HeaderLabel}" 
+               Content="Текущий пользователь"/>
+
+        <Grid Style="{StaticResource StandardGrid}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+
+            <Grid.RowDefinitions>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+
+            <Label Content="Фамилия: " 
+                   Grid.Row="0" 
+                   Grid.Column="0"/>
+            
+            <Label Content="Имя: " 
+                   Grid.Row="1" 
+                   Grid.Column="0"/>
+            
+            <Label Content="Отчество: " 
+                   Grid.Row="2" 
+                   Grid.Column="0"/>
+            
+            <Label Content="Специализация: "
+                   Grid.Row="3" 
+                   Grid.Column="0"/>
+            
+            <Label Content="Пароль: " 
+                   Grid.Row="4" 
+                   Grid.Column="0"/>
+
+            <Label Content="{Binding Doctor.LastName, UpdateSourceTrigger=PropertyChanged}" 
+                   Grid.Row="0" 
+                   Grid.Column="1"/>
+            
+            <Label Content="{Binding Doctor.Name, UpdateSourceTrigger=PropertyChanged}" 
+                   Grid.Row="1" 
+                   Grid.Column="1"/>
+            
+            <Label Content="{Binding Doctor.MiddleName, UpdateSourceTrigger=PropertyChanged}" 
+                   Grid.Row="2" 
+                   Grid.Column="1"/>
+            
+            <Label Content="{Binding Doctor.Specialisation, UpdateSourceTrigger=PropertyChanged}" 
+                   Grid.Row="3" 
+                   Grid.Column="1"/>
+            
+            <Label Content="{Binding Doctor.Password, UpdateSourceTrigger=PropertyChanged}" 
+                   Grid.Row="4" 
+                   Grid.Column="1"/>
+        </Grid>
+
+        <StackPanel Style="{StaticResource HorizontalButtonPanel}">
+            <Button Click="CreatePacient" 
+                    Style="{StaticResource StandardButton}" 
+                    Content="Создать пациента"/>
+            
+            <Button Click="Accepting" 
+                    Style="{StaticResource StandardButton}" 
+                    Content="Начать приём"/>
+            
+            <Button Click="ChangePacient" 
+                    Style="{StaticResource StandardButton}" 
+                    Content="Изменить информацию"/>
+        </StackPanel>
+
+        <ListView ItemsSource="{Binding pacientList}" 
+                  SelectedItem="{Binding SelectedPacient}"  
+                  Style="{StaticResource StandardListView}">
+
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel>
+                        <StackPanel Style="{StaticResource HorizontalPanel}">
+                            <TextBlock Text="Имя: "/>
+                            <TextBlock Text="{Binding Name}"/>
+                        </StackPanel>
+
+                        <StackPanel Style="{StaticResource HorizontalPanel}">
+                            <TextBlock Text="Фамилия: "/>
+                            <TextBlock Text="{Binding LastName}"/>
+                        </StackPanel>
+
+                        <StackPanel Style="{StaticResource HorizontalPanel}">
+                            <TextBlock Text="Отчество: "/>
+                            <TextBlock Text="{Binding MiddleName}"/>
+                        </StackPanel>
+
+                        <StackPanel Style="{StaticResource HorizontalPanel}">
+                            <TextBlock Text="Дата рождения: "/>
+                            <TextBlock Text="{Binding Birthday}"/>
+                        </StackPanel>
+
+                        <StackPanel Style="{StaticResource HorizontalPanel}">
+                            <TextBlock Text="Номер телефона: "/>
+                            <TextBlock Text="{Binding NumberPhone, Converter={StaticResource numberConverter}}"/>
+                        </StackPanel>
+                    </StackPanel>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </StackPanel>
+</Page>

@@ -1,0 +1,246 @@
+﻿<Page x:Class="Data_Binding_Mironov_Copy.Pages.AcceptingPatientPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:Data_Binding_Mironov_Copy.Pages" 
+      xmlns:converters="clr-namespace:Data_Binding_Mironov_Copy.Converters"
+      xmlns:validators="clr-namespace:Data_Binding_Mironov_Copy.ValidationRules"
+      mc:Ignorable="d" 
+      d:DesignHeight="650" 
+      d:DesignWidth="700"
+      Title="AcceptingPatientPage"
+      Style="{StaticResource WidePage}">
+
+    <Page.Resources>
+        <converters:AgeConverter x:Key="ageConverter"/>
+        <converters:IsOldConverter x:Key="isOldConverter"/>
+        <converters:AppointmentConverter x:Key="appointmentConverter"/>
+        <converters:NumberConverter x:Key="numberConverter"/>
+    </Page.Resources>
+
+    <StackPanel Style="{StaticResource Spec2MainStackPanel}">
+
+        <Label Style="{StaticResource HeaderLabel}" 
+               Content="Приём пациента"/>
+
+        <Grid Style="{StaticResource TallGrid}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+
+            <Grid.RowDefinitions>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+
+            <Label Content="Фамилия: " 
+                   Grid.Row="0" 
+                   Grid.Column="0"/>
+            
+            <Label Content="Имя: " 
+                   Grid.Row="1" 
+                   Grid.Column="0"/>
+            
+            <Label Content="Отчество: " 
+                   Grid.Row="2" 
+                   Grid.Column="0"/>
+            
+            <Label Content="Дата рождения: " 
+                   Grid.Row="3" 
+                   Grid.Column="0"/>
+            
+            <Label Content="Возраст: " 
+                   Grid.Row="4" 
+                   Grid.Column="0"/>
+            
+            <Label Content="Факт совершеннолетия: " 
+                   Grid.Row="5" 
+                   Grid.Column="0"/>
+            
+            <Label Content="Номер телефона: " 
+                   Grid.Row="6" 
+                   Grid.Column="0"/>
+
+            <Label Content="{Binding pacient.LastName}" 
+                   Grid.Row="0" 
+                   Grid.Column="1"/>
+            
+            <Label Content="{Binding pacient.Name}" 
+                   Grid.Row="1" 
+                   Grid.Column="1"/>
+            
+            <Label Content="{Binding pacient.MiddleName}" 
+                   Grid.Row="2" 
+                   Grid.Column="1"/>
+            
+            <Label Content="{Binding pacient.Birthday}" 
+                   Grid.Row="3" 
+                   Grid.Column="1"/>
+            
+            <Label Content="{Binding pacient.Birthday, Converter={StaticResource ageConverter}}" 
+                   Grid.Row="4" 
+                   Grid.Column="1"/>
+            
+            <Label Content="{Binding pacient.Birthday, Converter={StaticResource isOldConverter}}" 
+                   Grid.Row="5" 
+                   Grid.Column="1"/>
+            
+            <Label Content="{Binding pacient.NumberPhone, Converter={StaticResource numberConverter}}" 
+                   Grid.Row="6" 
+                   Grid.Column="1"/>
+        </Grid>
+
+        <Label Content="{Binding pacient.LastAppointment, Converter={StaticResource appointmentConverter}}"
+               Style="{StaticResource SpecLabel}"/>
+
+        <ListView ItemsSource="{Binding pacient.LastAppointment}" 
+                  LostFocus="ListView_LostFocus" 
+                  SelectionChanged="ListView_SelectionChanged" 
+                  SelectedItem="{Binding copyHistory}" 
+                  MouseDoubleClick="ListView_MouseDoubleClick"  
+                  Style="{StaticResource WideListView}">
+
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel>
+                        <StackPanel Style="{StaticResource HorizontalPanel}">
+                            <TextBlock Text="Дата приёма: "/>
+                            <TextBlock Text="{Binding Date}"/>
+                        </StackPanel>
+
+                        <StackPanel Style="{StaticResource HorizontalPanel}">
+                            <TextBlock Text="ФИО принимающего доктора: "/>
+                            <TextBlock Text="{Binding GetName}"/>
+                        </StackPanel>
+
+                        <StackPanel Style="{StaticResource HorizontalPanel}">
+                            <TextBlock Text="Диагноз: "/>
+                            <TextBlock Text="{Binding Diagnosis}"/>
+                        </StackPanel>
+
+                        <StackPanel Style="{StaticResource HorizontalPanel}">
+                            <TextBlock Text="Рекомендация: "/>
+                            <TextBlock Text="{Binding Recomendations}"/>
+                        </StackPanel>
+                    </StackPanel>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
+        <Grid Style="{StaticResource StandardGrid}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+
+            <Grid.RowDefinitions>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+
+            <Label Style="{StaticResource HorizontalLabel}"
+                   Content="Дата приёма: " 
+                   Grid.Row="0" 
+                   Grid.Column="0"/>
+            
+            <Label Style="{StaticResource HorizontalLabel}"
+                   Content="Диагноз: " 
+                   Grid.Row="1" 
+                   Grid.Column="0"/>
+            
+            <Label Style="{StaticResource SpecSmallLabel}" 
+                   Grid.ColumnSpan="2" 
+                   Content="Рекомендация: " 
+                   Grid.Row="2" 
+                   Grid.Column="0"/>
+
+            <StackPanel Grid.Row="0" 
+                        Grid.Column="1">
+                <DatePicker x:Name="DateP">
+                    <DatePicker.SelectedDate>
+                        <Binding Path="copyHistory.Date" 
+                                 UpdateSourceTrigger="PropertyChanged" 
+                                 Mode="TwoWay">
+                            <Binding.ValidationRules>
+                                <validators:DateValidation/>
+                            </Binding.ValidationRules>
+                        </Binding>
+                    </DatePicker.SelectedDate>
+                </DatePicker>
+                
+                <ItemsControl ItemsSource="{Binding ElementName=DateP, Path=(Validation.Errors)}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Style="{StaticResource HorizontalTextBlock}"
+                                       Text="{Binding ErrorContent}"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+
+            <StackPanel Grid.Row="1" 
+                        Grid.Column="1">
+                <TextBox x:Name="DiagnosisBox">
+                    <TextBox.Text>
+                        <Binding Path="copyHistory.Diagnosis" 
+                                 UpdateSourceTrigger="PropertyChanged">
+                            <Binding.ValidationRules>
+                                <validators:MainValidation/>
+                            </Binding.ValidationRules>
+                        </Binding>
+                    </TextBox.Text>
+                </TextBox>
+                
+                <ItemsControl ItemsSource="{Binding ElementName=DiagnosisBox, Path=(Validation.Errors)}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Style="{StaticResource HorizontalTextBlock}"
+                                       Text="{Binding ErrorContent}"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+
+            <StackPanel Grid.Row="3" 
+                        Grid.ColumnSpan="2">
+                <TextBox x:Name="RecomendationsBox" 
+                         Style="{StaticResource MultilineTextBox}">
+                    <TextBox.Text>
+                        <Binding Path="copyHistory.Recomendations" 
+                                 UpdateSourceTrigger="PropertyChanged">
+                            <Binding.ValidationRules>
+                                <validators:MainValidation/>
+                            </Binding.ValidationRules>
+                        </Binding>
+                    </TextBox.Text>
+                </TextBox>
+                
+                <ItemsControl ItemsSource="{Binding ElementName=RecomendationsBox, Path=(Validation.Errors)}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Style="{StaticResource HorizontalTextBlock}"
+                                       Text="{Binding ErrorContent}"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </Grid>
+
+        <StackPanel Style="{StaticResource CenteredHorizontalPanel}">
+            <Button Click="Addiction" 
+                    Style="{StaticResource AddButton}"/>
+            
+            <Button Click="Back" Style="{StaticResource StandardButton}" 
+                    Content="Вернуться"/>
+        </StackPanel>
+    </StackPanel>
+</Page>
